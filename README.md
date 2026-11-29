@@ -27,24 +27,24 @@ Toolkit ini menggabungkan static crawling, headless browser rendering menggunaka
 
 ## ⚠️ Peringatan Penting
 
-### 1. Hanya untuk Lingkungan Linux
+### 1. Syarat Mutlak: Wajib Lingkungan Kali
 
-Mr. Crawl dirancang dan diuji khusus untuk lingkungan Linux.
+> [!CAUTION]
+> Baca bagian ini sebelum instalasi supaya tidak bertanya "kenapa error terus".
 
-**Didukung:**
+Mr. Crawl dibangun khusus untuk lingkungan **Kali**. Salah satu dari tiga lingkungan berikut **wajib** digunakan:
 
-- Kali Linux (Desktop)
-- Ubuntu
-- Debian
-- Linux Mint
-- WSL (Windows Subsystem for Linux)
-- NetHunter Proot (Rooted)
+1. **Kali Linux** (PC/Laptop)
+2. **Kali NetHunter** (Rooted/Chroot)
+3. **Kali NetHunter Proot** (Tanpa Root/Proot)
 
-**Tidak didukung:**
+**Dilarang keras (tidak didukung):**
 
-- Termux standar tanpa Proot
+- Termux asli (tanpa Proot)
+- Ubuntu/Debian murni (tanpa Kali tools)
+- Windows / macOS
 
-Beberapa dependensi sistem, seperti GCC, library NSS, dan Chromium, memiliki keterbatasan kompatibilitas pada Termux standar. Memaksakan instalasi pada lingkungan yang tidak didukung dapat menyebabkan kegagalan dependensi atau crash pada Playwright, termasuk error `Target crashed`.
+Memaksakan instalasi pada lingkungan yang tidak didukung akan menyebabkan error, seperti `dlopen failed` atau `Target crashed` pada Playwright. Beberapa dependensi sistem, seperti GCC, library NSS, dan Chromium, hanya kompatibel pada lingkungan Kali.
 
 ### 2. False Positive & False Negative
 
@@ -116,7 +116,7 @@ Mr. Crawl menggabungkan beberapa pendekatan pengumpulan informasi:
 
 ### Persyaratan
 
-- Lingkungan Linux
+- Kali Linux, Kali NetHunter (Chroot), atau Kali NetHunter Proot
 - Python 3
 - Git
 - GCC dan system development libraries
@@ -146,7 +146,7 @@ Installer akan mendeteksi lingkungan eksekusi dan menyiapkan dependensi yang dip
 
 ### 3. Aktifkan Virtual Environment
 
-Setiap kali membuka terminal baru, aktifkan kembali virtual environment:
+Virtual environment dibuat oleh `install.sh`, jadi aktifkan **setelah** instalasi selesai. Setiap kali membuka terminal baru, aktifkan kembali:
 
 ```bash
 source venv/bin/activate
